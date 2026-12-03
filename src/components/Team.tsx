@@ -33,7 +33,8 @@ export function Team() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: index * 0.06 }}
-              className="group overflow-hidden border border-white/10 bg-[#171717] transition-colors duration-300 hover:border-[#FF6B00]/60"
+              whileHover={{ y: -5 }}
+              className="group overflow-hidden rounded-3xl border border-white/10 bg-[#171717] transition-all duration-300 hover:border-[#FF6B00]/65 hover:shadow-[0_14px_34px_-14px_rgba(255,107,0,0.28)]"
             >
               {/* Photo or Clean Placeholder Frame */}
               <div className="bg-tech-grid-subtle relative aspect-[4/4] w-full overflow-hidden border-b border-white/10 bg-[#111111]">
@@ -47,7 +48,7 @@ export function Team() {
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-                    <div className="flex h-20 w-20 items-center justify-center border border-white/15 bg-[#171717] text-[#A1A1A1] transition-colors duration-300 group-hover:border-[#FF6B00]/60 group-hover:text-[#FF6B00]">
+                    <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-white/15 bg-[#171717] text-[#A1A1A1] transition-colors duration-300 group-hover:border-[#FF6B00]/60 group-hover:text-[#FF6B00]">
                       <UserRound className="h-9 w-9" aria-hidden="true" />
                     </div>
                     <span className="mt-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/40">
@@ -58,7 +59,7 @@ export function Team() {
 
                 <span
                   aria-hidden="true"
-                  className="absolute top-3 left-3 border border-white/10 bg-[#080808]/90 px-2.5 py-1 font-display text-sm tracking-widest text-[#FF6B00]"
+                  className="absolute top-3 left-3 rounded-full border border-white/15 bg-[#080808]/90 px-3 py-1 font-display text-sm tracking-widest text-[#FF6B00]"
                 >
                   #{member.initials}
                 </span>

@@ -18,6 +18,7 @@ export default function Icon() {
           justifyContent: "center",
           background: "#080808",
           border: "2px solid #FF6B00",
+          borderRadius: "8px",
           color: "#FF6B00",
           fontSize: 18,
           fontWeight: 900,

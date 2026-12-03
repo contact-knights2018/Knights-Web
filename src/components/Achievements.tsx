@@ -34,17 +34,17 @@ export function Achievements() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.4, delay: index * 0.05 }}
-                whileHover={{ y: -4 }}
-                className={`group relative flex min-h-[210px] flex-col justify-between border bg-[#171717] p-6 transition-colors duration-300 ${
+                whileHover={{ y: -6, scale: 1.015 }}
+                className={`group relative flex min-h-[215px] flex-col justify-between overflow-hidden rounded-3xl border bg-[#171717] p-6 transition-all duration-300 ${
                   isFirst
-                    ? "border-white/10 hover:border-[#FF6B00]/70"
-                    : "border-white/10 hover:border-zinc-400/60"
+                    ? "border-white/10 hover:border-[#FF6B00]/80 hover:shadow-[0_18px_40px_-14px_rgba(255,107,0,0.35)]"
+                    : "border-white/10 hover:border-zinc-300/70 hover:shadow-[0_18px_40px_-14px_rgba(212,212,216,0.2)]"
                 }`}
               >
                 {/* Top Rank Indicator */}
                 <div className="flex items-start justify-between gap-4">
                   <span
-                    className={`font-display text-5xl leading-none tracking-wide sm:text-[3.35rem] ${
+                    className={`font-display text-5xl leading-none tracking-wide italic sm:text-[3.5rem] ${
                       isFirst ? "text-[#FF6B00]" : "text-zinc-300"
                     }`}
                   >
@@ -52,10 +52,10 @@ export function Achievements() {
                   </span>
 
                   <div
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center border transition-colors duration-300 ${
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border transition-all duration-300 ${
                       isFirst
-                        ? "border-[#FF6B00]/30 bg-[#FF6B00]/10 text-[#FF6B00] group-hover:bg-[#FF6B00] group-hover:text-[#080808]"
-                        : "border-zinc-400/30 bg-zinc-400/10 text-zinc-300 group-hover:bg-zinc-300 group-hover:text-[#080808]"
+                        ? "border-[#FF6B00]/40 bg-[#FF6B00]/15 text-[#FF6B00] group-hover:rotate-6 group-hover:bg-[#FF6B00] group-hover:text-[#080808]"
+                        : "border-zinc-400/30 bg-zinc-400/10 text-zinc-300 group-hover:rotate-6 group-hover:bg-zinc-300 group-hover:text-[#080808]"
                     }`}
                   >
                     <Trophy className="h-5 w-5" aria-hidden="true" />
@@ -78,13 +78,13 @@ export function Achievements() {
                   )}
                 </div>
 
-                {/* Bottom Accent Bar */}
+                {/* Bottom Accent Pill */}
                 <div
                   aria-hidden="true"
-                  className={`absolute inset-x-0 bottom-0 h-[2px] transition-opacity duration-300 ${
+                  className={`absolute inset-x-6 bottom-0 h-[3px] rounded-t-full transition-opacity duration-300 ${
                     isFirst
-                      ? "bg-[#FF6B00] opacity-70 group-hover:opacity-100"
-                      : "bg-zinc-400 opacity-40 group-hover:opacity-90"
+                      ? "bg-[#FF6B00] opacity-75 group-hover:opacity-100"
+                      : "bg-zinc-400 opacity-45 group-hover:opacity-90"
                   }`}
                 />
               </motion.article>

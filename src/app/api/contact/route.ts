@@ -103,12 +103,12 @@ export async function POST(request: Request) {
     const { error } = await resend.emails.send({
       from:
         process.env.RESEND_FROM_EMAIL ||
-        "KNIGHTS Motorsport <onboarding@resend.dev>",
+        "KNIGHTS <onboarding@resend.dev>",
       to: [sponsorshipEmail],
       replyTo: email,
       subject: `[KNIGHTS ${enquiryType}] Enquiry from ${companyName} (${fullName})`,
       text: [
-        `KNIGHTS MOTORSPORT — SPONSORSHIP / PARTNERSHIP ENQUIRY`,
+        `KNIGHTS — SPONSORSHIP / PARTNERSHIP ENQUIRY`,
         `----------------------------------------------------`,
         `Full Name:     ${fullName}`,
         `Company Name:  ${companyName}`,
@@ -121,7 +121,7 @@ export async function POST(request: Request) {
       ].join("\n"),
       html: `
         <div style="font-family: Inter, Arial, sans-serif; background:#080808; color:#ffffff; padding:24px; border:1px solid #262626;">
-          <p style="color:#FF6B00; font-size:12px; font-weight:700; letter-spacing:0.2em; margin:0 0 8px;">KNIGHTS MOTORSPORTS | SREC</p>
+          <p style="color:#FF6B00; font-size:12px; font-weight:700; letter-spacing:0.2em; margin:0 0 8px;">KNIGHTS | SREC</p>
           <h2 style="margin:0 0 20px; font-size:22px;">New ${escapeHtml(enquiryType)} Enquiry</h2>
           <table style="width:100%; border-collapse:collapse; font-size:14px;">
             <tr><td style="padding:8px 0; color:#A1A1A1; width:140px;">Full Name</td><td style="padding:8px 0;">${escapeHtml(fullName)}</td></tr>

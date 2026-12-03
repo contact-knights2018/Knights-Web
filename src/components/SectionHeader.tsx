@@ -32,7 +32,7 @@ export function SectionHeader({
           isCentered ? "justify-center" : ""
         }`}
       >
-        <span className="h-[2px] w-8 bg-[#FF6B00]" aria-hidden="true" />
+        <span className="h-[3px] w-9 rounded-full bg-[#FF6B00]" aria-hidden="true" />
         <span className="text-xs font-semibold uppercase tracking-[0.26em] text-[#FF6B00]">
           {label}
         </span>

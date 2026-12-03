@@ -63,9 +63,41 @@ body {
   background-size: 40px 40px;
 }
 
+.bg-speed-stripes {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(255, 107, 0, 0.06) 0px,
+    rgba(255, 107, 0, 0.06) 2px,
+    transparent 2px,
+    transparent 28px
+  );
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee-fast {
+  animation: marquee-scroll 22s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-marquee-fast {
+    animation: none !important;
   }
 
   *,

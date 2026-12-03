@@ -1,4 +1,5 @@
 import type { SVGProps } from "react";
+import Image from "next/image";
 import { navLinks, siteConfig } from "@/data/site";
 
 function InstagramIcon(props: SVGProps<SVGSVGElement>) {
@@ -82,10 +83,16 @@ export function Footer() {
         <div className="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-12">
           {/* Brand */}
           <div className="md:col-span-5">
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center border border-[#FF6B00]/60 bg-[#FF6B00]/10 font-display text-lg text-[#FF6B00]">
-                05
-              </span>
+            <div className="flex items-center gap-3.5">
+              <div className="relative h-12 w-13 shrink-0">
+                <Image
+                  src="/images/knights-logo.png"
+                  alt="KNIGHTS Crest Logo"
+                  fill
+                  sizes="52px"
+                  className="object-contain"
+                />
+              </div>
               <span className="font-display text-3xl tracking-[0.14em] text-white">
                 {siteConfig.name}
               </span>
@@ -157,8 +164,8 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 text-xs uppercase tracking-[0.18em] text-[#A1A1A1] sm:flex-row sm:items-center">
-          <p>© 2026 KNIGHTS MOTORSPORTS TEAM. ALL RIGHTS RESERVED.</p>
-          <p className="text-white/60">CAR #05 — SREC MOTORSPORTS</p>
+          <p>© 2026 KNIGHTS TEAM. ALL RIGHTS RESERVED.</p>
+          <p className="text-white/60">CAR #05 — SREC</p>
         </div>
       </div>
     </footer>

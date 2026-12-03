@@ -1,15 +1,19 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { sponsors } from "@/data/sponsors";
 import { SectionHeader } from "./SectionHeader";
 
 export function Sponsors() {
+  // Duplicate array for a seamless continuous marquee loop
+  const marqueeSponsors = [...sponsors, ...sponsors];
+
   return (
     <section
       id="partners"
-      className="relative border-t border-white/10 bg-[#080808] py-20 sm:py-24 lg:py-28"
+      className="relative overflow-hidden border-t border-white/10 bg-[#080808] py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <SectionHeader
@@ -19,52 +23,69 @@ export function Sponsors() {
           align="center"
           description="Organizations and technical leaders standing behind our engineering, testing, and trackside execution."
         />
+      </div>
 
-        {/* Symmetrical 5-Partner Logo Grid */}
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {sponsors.map((sponsor, index) => (
-            <motion.article
-              key={sponsor.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.4, delay: index * 0.06 }}
-              className="group relative flex min-h-[190px] flex-col items-center justify-between border border-white/10 bg-[#111111] px-5 py-7 text-center transition-all duration-300 hover:border-[#FF6B00]/65 hover:bg-[#171717]"
-            >
-              {/* Top Orange Accent Line */}
-              <div
-                aria-hidden="true"
-                className="h-[2px] w-10 bg-white/20 transition-all duration-300 group-hover:w-16 group-hover:bg-[#FF6B00]"
-              />
+      {/* Infinite Sponsor Logo Carousel */}
+      <div className="relative mt-14 w-full overflow-hidden">
+        {/* Left & Right Gradient Fade Masks */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#080808] to-transparent sm:w-28"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#080808] to-transparent sm:w-28"
+        />
 
-              {/* Clean Typographic Wordmark (Grayscale -> Crisp White + Orange Accent on Hover) */}
-              <div className="my-5 flex flex-1 items-center justify-center">
-                <span className="font-display text-2xl tracking-[0.1em] text-zinc-400 grayscale transition-all duration-300 group-hover:text-white group-hover:grayscale-0 sm:text-[1.65rem]">
-                  {sponsor.name}
-                </span>
-              </div>
+        <div className="group/marquee flex w-full overflow-hidden py-2">
+          <div className="animate-marquee flex w-max shrink-0 items-stretch gap-5 pr-5 group-hover/marquee:[animation-play-state:paused] motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:px-4">
+            {marqueeSponsors.map((sponsor, index) => (
+              <article
+                key={`${sponsor.id}-${index}`}
+                aria-hidden={index >= sponsors.length}
+                className="group relative flex h-[196px] w-[250px] shrink-0 flex-col items-center justify-between rounded-3xl border border-white/10 bg-[#111111] px-6 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#FF6B00]/75 hover:bg-[#171717] hover:shadow-[0_14px_34px_-12px_rgba(255,107,0,0.3)] sm:w-[270px]"
+              >
+                {/* Top Orange Accent Pill */}
+                <div
+                  aria-hidden="true"
+                  className="h-[3px] w-10 rounded-full bg-white/20 transition-all duration-300 group-hover:w-16 group-hover:bg-[#FF6B00]"
+                />
 
-              {/* Category */}
-              <div className="w-full border-t border-white/10 pt-3.5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A1A1A1] transition-colors duration-300 group-hover:text-[#FF8C32]">
-                  {sponsor.category}
-                </p>
-              </div>
-            </motion.article>
-          ))}
+                {/* Official Sponsor Logo */}
+                <div className="relative my-3 flex h-16 w-full items-center justify-center px-2">
+                  <Image
+                    src={sponsor.logoPath}
+                    alt={`${sponsor.name} official logo`}
+                    width={190}
+                    height={64}
+                    className="max-h-14 w-auto max-w-[175px] object-contain opacity-80 grayscale transition-all duration-300 group-hover:scale-105 group-hover:opacity-100 group-hover:grayscale-0"
+                  />
+                </div>
+
+                {/* Partner Category */}
+                <div className="w-full border-t border-white/10 pt-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#A1A1A1] transition-colors duration-300 group-hover:text-[#FF8C32]">
+                    {sponsor.category}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
+      </div>
 
-        {/* Next Partner Callout */}
+      {/* Next Partner Callout */}
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="relative mt-14 overflow-hidden border border-white/15 bg-[#111111] px-6 py-10 text-center sm:px-10 sm:py-12"
+          className="relative mt-12 overflow-hidden rounded-3xl border border-white/15 bg-[#111111] px-6 py-10 text-center sm:px-10 sm:py-12"
         >
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[2px] bg-[#FF6B00]"
+            className="mx-auto mb-5 h-[3px] w-16 rounded-full bg-[#FF6B00]"
           />
           <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#FF6B00]">
             PARTNERSHIP OPPORTUNITY
@@ -74,12 +95,12 @@ export function Sponsors() {
           </h3>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#A1A1A1] sm:text-base">
             Join KNIGHTS and become part of our journey in engineering
-            excellence and competitive motorsport.
+            excellence and competitive racing.
           </p>
           <div className="mt-7 flex justify-center">
             <a
               href="#contact"
-              className="group inline-flex min-h-[48px] items-center justify-center gap-2 bg-[#FF6B00] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-[#080808] transition-colors duration-200 hover:bg-[#FF8C32]"
+              className="group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#FF6B00] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-[#080808] shadow-[0_0_24px_rgba(255,107,0,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FF8C32]"
             >
               BECOME OUR SPONSOR
               <ArrowUpRight

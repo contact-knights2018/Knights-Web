@@ -52,10 +52,7 @@ export function Contact() {
     const onSelectEnquiry = (event: Event) => {
       const custom = event as CustomEvent<string>;
       const requested = custom.detail;
-      if (
-        requested &&
-        ENQUIRY_TYPES.includes(requested as EnquiryType)
-      ) {
+      if (requested && ENQUIRY_TYPES.includes(requested as EnquiryType)) {
         setForm((prev) => ({
           ...prev,
           enquiryType: requested as EnquiryType,
@@ -149,7 +146,7 @@ export function Contact() {
               label="SPONSORSHIP & PARTNERSHIPS"
               titleLines={["READY TO", "RACE WITH US?"]}
               highlightSecondLine
-              description="We are looking for organizations and partners who share our passion for engineering, innovation, and motorsport."
+              description="We are looking for organizations and partners who share our passion for engineering, innovation, and racing."
             />
 
             <motion.div
@@ -159,18 +156,17 @@ export function Contact() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="mt-10 space-y-4"
             >
-              <div className="border border-white/10 bg-[#171717] p-6">
+              <div className="rounded-3xl border border-white/10 bg-[#171717] p-6">
                 <div className="flex items-start gap-4">
-                  <MapPin
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#FF6B00]"
-                    aria-hidden="true"
-                  />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF6B00]/15 text-[#FF6B00]">
+                    <MapPin className="h-5 w-5" aria-hidden="true" />
+                  </div>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white">
                       TEAM BASE
                     </p>
                     <p className="mt-1.5 text-sm leading-relaxed text-[#A1A1A1]">
-                      KNIGHTS Motorsport Team
+                      KNIGHTS
                       <br />
                       Sri Ramakrishna Engineering College (SREC)
                       <br />
@@ -180,12 +176,11 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="border border-white/10 bg-[#171717] p-6">
+              <div className="rounded-3xl border border-white/10 bg-[#171717] p-6">
                 <div className="flex items-start gap-4">
-                  <Shield
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#FF6B00]"
-                    aria-hidden="true"
-                  />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF6B00]/15 text-[#FF6B00]">
+                    <Shield className="h-5 w-5" aria-hidden="true" />
+                  </div>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white">
                       PARTNERSHIP DESK
@@ -206,7 +201,7 @@ export function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.5 }}
-            className="border border-white/10 bg-[#171717] p-6 sm:p-8 lg:col-span-7 lg:p-10"
+            className="rounded-3xl border border-white/10 bg-[#171717] p-6 shadow-2xl sm:p-8 lg:col-span-7 lg:p-10"
           >
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
@@ -228,7 +223,7 @@ export function Contact() {
                       setForm({ ...form, fullName: e.target.value })
                     }
                     placeholder="Your full name"
-                    className="h-12 w-full border border-white/15 bg-[#080808] px-4 text-sm text-white placeholder:text-zinc-500 focus:border-[#FF6B00] focus:outline-none"
+                    className="h-12 w-full rounded-xl border border-white/15 bg-[#080808] px-4 text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-[#FF6B00] focus:outline-none"
                   />
                 </div>
 
@@ -250,7 +245,7 @@ export function Contact() {
                       setForm({ ...form, companyName: e.target.value })
                     }
                     placeholder="Organization or brand"
-                    className="h-12 w-full border border-white/15 bg-[#080808] px-4 text-sm text-white placeholder:text-zinc-500 focus:border-[#FF6B00] focus:outline-none"
+                    className="h-12 w-full rounded-xl border border-white/15 bg-[#080808] px-4 text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-[#FF6B00] focus:outline-none"
                   />
                 </div>
               </div>
@@ -274,7 +269,7 @@ export function Contact() {
                       setForm({ ...form, email: e.target.value })
                     }
                     placeholder="name@company.com"
-                    className="h-12 w-full border border-white/15 bg-[#080808] px-4 text-sm text-white placeholder:text-zinc-500 focus:border-[#FF6B00] focus:outline-none"
+                    className="h-12 w-full rounded-xl border border-white/15 bg-[#080808] px-4 text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-[#FF6B00] focus:outline-none"
                   />
                 </div>
 
@@ -296,7 +291,7 @@ export function Contact() {
                       setForm({ ...form, phone: e.target.value })
                     }
                     placeholder="+91 00000 00000"
-                    className="h-12 w-full border border-white/15 bg-[#080808] px-4 text-sm text-white placeholder:text-zinc-500 focus:border-[#FF6B00] focus:outline-none"
+                    className="h-12 w-full rounded-xl border border-white/15 bg-[#080808] px-4 text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-[#FF6B00] focus:outline-none"
                   />
                 </div>
               </div>
@@ -318,7 +313,7 @@ export function Contact() {
                       enquiryType: e.target.value as EnquiryType,
                     })
                   }
-                  className="h-12 w-full border border-white/15 bg-[#080808] px-4 text-sm text-white focus:border-[#FF6B00] focus:outline-none"
+                  className="h-12 w-full rounded-xl border border-white/15 bg-[#080808] px-4 text-sm text-white transition-colors focus:border-[#FF6B00] focus:outline-none"
                 >
                   {ENQUIRY_TYPES.map((type) => (
                     <option key={type} value={type} className="bg-[#111111]">
@@ -345,7 +340,7 @@ export function Contact() {
                     setForm({ ...form, message: e.target.value })
                   }
                   placeholder="Tell us about your partnership goals or how you would like to collaborate with KNIGHTS..."
-                  className="w-full resize-y border border-white/15 bg-[#080808] px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-[#FF6B00] focus:outline-none"
+                  className="w-full resize-y rounded-xl border border-white/15 bg-[#080808] px-4 py-3 text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-[#FF6B00] focus:outline-none"
                 />
               </div>
 
@@ -353,7 +348,7 @@ export function Contact() {
               {status === "success" ? (
                 <div
                   role="status"
-                  className="flex items-start gap-3 border border-emerald-500/40 bg-emerald-500/10 px-4 py-3.5 text-sm text-emerald-200"
+                  className="flex items-start gap-3 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3.5 text-sm text-emerald-200"
                 >
                   <CheckCircle2
                     className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400"
@@ -366,7 +361,7 @@ export function Contact() {
               {status === "error" ? (
                 <div
                   role="alert"
-                  className="flex items-start gap-3 border border-red-500/40 bg-red-500/10 px-4 py-3.5 text-sm text-red-200"
+                  className="flex items-start gap-3 rounded-2xl border border-red-500/40 bg-red-500/10 px-4 py-3.5 text-sm text-red-200"
                 >
                   <AlertCircle
                     className="mt-0.5 h-5 w-5 shrink-0 text-red-400"
@@ -379,7 +374,7 @@ export function Contact() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 bg-[#FF6B00] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[#080808] transition-colors duration-200 hover:bg-[#FF8C32] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-[#FF6B00] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[#080808] shadow-[0_0_24px_rgba(255,107,0,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FF8C32] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {status === "loading" ? (
                   <>
