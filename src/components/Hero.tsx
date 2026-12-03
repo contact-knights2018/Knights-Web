@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Zap } from "lucide-react";
+import { siteConfig } from "@/data/site";
 
 const tickerItems = [
   "CAR #05",
@@ -104,7 +105,9 @@ export function Hero() {
               </a>
 
               <a
-                href="#contact"
+                href={siteConfig.instagramPartnerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#FF6B00] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-[#080808] shadow-[0_0_30px_rgba(255,107,0,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FF8C32] hover:shadow-[0_0_40px_rgba(255,107,0,0.65)]"
               >
                 BECOME A SPONSOR

@@ -87,7 +87,9 @@ export function Navbar() {
         {/* Desktop CTA + Mobile Toggle */}
         <div className="flex items-center gap-3">
           <a
-            href="#contact"
+            href={siteConfig.instagramPartnerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden min-h-[44px] items-center gap-2 rounded-full bg-[#FF6B00] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#080808] shadow-[0_0_24px_rgba(255,107,0,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FF8C32] hover:shadow-[0_0_32px_rgba(255,107,0,0.55)] sm:inline-flex"
           >
             BECOME A SPONSOR
@@ -138,7 +140,9 @@ export function Navbar() {
                 </a>
               ))}
               <a
-                href="#contact"
+                href={siteConfig.instagramPartnerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={handleLinkClick}
                 className="mt-4 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#FF6B00] px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#080808] shadow-[0_0_24px_rgba(255,107,0,0.35)] transition-colors hover:bg-[#FF8C32]"
               >

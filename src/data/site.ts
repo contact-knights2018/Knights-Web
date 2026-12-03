@@ -9,11 +9,9 @@ export const siteConfig = {
   description:
     "KNIGHTS is a student-led racing team from Sri Ramakrishna Engineering College, Coimbatore, focused on go-kart engineering, innovation, and competitive racing.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://knights-motorsport.vercel.app",
-  socials: {
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
-    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
-    youtube: process.env.NEXT_PUBLIC_YOUTUBE_URL || "",
-  },
+  instagramPartnerUrl:
+    "https://www.instagram.com/knights_offic?dmpr=ZWlzcDloZjd4NGt2",
+  instagramHandle: "@knights_offic",
 };
 
 export const navLinks = [

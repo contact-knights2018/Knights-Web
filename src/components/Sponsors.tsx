@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { sponsors } from "@/data/sponsors";
+import { siteConfig } from "@/data/site";
 import { SectionHeader } from "./SectionHeader";
 
 export function Sponsors() {
@@ -99,7 +100,9 @@ export function Sponsors() {
           </p>
           <div className="mt-7 flex justify-center">
             <a
-              href="#contact"
+              href={siteConfig.instagramPartnerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#FF6B00] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-[#080808] shadow-[0_0_24px_rgba(255,107,0,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FF8C32]"
             >
               BECOME OUR SPONSOR

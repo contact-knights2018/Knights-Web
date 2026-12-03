@@ -6,7 +6,6 @@ import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
 import { Sponsors } from "@/components/Sponsors";
-import { Sponsorship } from "@/components/Sponsorship";
 import { Team } from "@/components/Team";
 
 export default function HomePage() {
@@ -19,7 +18,6 @@ export default function HomePage() {
         <Achievements />
         <Engineering />
         <Sponsors />
-        <Sponsorship />
         <Team />
         <Contact />
       </main>

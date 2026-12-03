@@ -20,62 +20,6 @@ function InstagramIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-function LinkedInIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
-
-function YouTubeIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
-      <path d="m10 15 5-3-5-3v6Z" />
-    </svg>
-  );
-}
-
-const socialItems = [
-  {
-    key: "instagram",
-    label: "Instagram",
-    url: siteConfig.socials.instagram,
-    icon: InstagramIcon,
-  },
-  {
-    key: "linkedin",
-    label: "LinkedIn",
-    url: siteConfig.socials.linkedin,
-    icon: LinkedInIcon,
-  },
-  {
-    key: "youtube",
-    label: "YouTube",
-    url: siteConfig.socials.youtube,
-    icon: YouTubeIcon,
-  },
-] as const;
-
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#080808] pt-16 pb-10">
@@ -124,42 +68,22 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Social Links (Configurable via environment variables) */}
+          {/* Follow Us — Instagram Only */}
           <div className="md:col-span-3">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white">
               FOLLOW US
             </p>
-            <ul className="mt-4 space-y-3">
-              {socialItems.map((social) => {
-                const Icon = social.icon;
-                if (social.url) {
-                  return (
-                    <li key={social.key}>
-                      <a
-                        href={social.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2.5 text-sm text-[#A1A1A1] transition-colors duration-200 hover:text-[#FF6B00]"
-                      >
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                        <span>{social.label}</span>
-                      </a>
-                    </li>
-                  );
-                }
-                return (
-                  <li key={social.key}>
-                    <span
-                      title="Configure via environment variable"
-                      className="inline-flex items-center gap-2.5 text-sm text-zinc-500"
-                    >
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                      <span>{social.label}</span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="mt-4">
+              <a
+                href={siteConfig.instagramPartnerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-[#111111] px-4 py-2.5 text-sm text-white transition-all duration-200 hover:border-[#FF6B00] hover:text-[#FF6B00]"
+              >
+                <InstagramIcon className="h-4 w-4 text-[#FF6B00]" aria-hidden="true" />
+                <span>{siteConfig.instagramHandle}</span>
+              </a>
+            </div>
           </div>
         </div>
 

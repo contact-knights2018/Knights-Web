@@ -82,8 +82,25 @@ body {
   }
 }
 
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .animate-marquee {
   animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-scroll-reverse 34s linear infinite;
+}
+
+.animate-marquee-slow {
+  animation: marquee-scroll 34s linear infinite;
 }
 
 .animate-marquee-fast {
@@ -96,6 +113,8 @@ body {
   }
 
   .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-marquee-slow,
   .animate-marquee-fast {
     animation: none !important;
   }
